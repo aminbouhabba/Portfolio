@@ -1,0 +1,99 @@
+:root {
+    --beige: #fbf9f4;
+    --primary: #5c7f67;
+    --text: #2c3333;
+    --accent-city: #8e7d6b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background-color: var(--beige); color: var(--text); scroll-behavior: smooth; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+/* HERO - ALIGNEMENT GAUCHE */
+.hero { padding: 60px 0 100px; }
+.hero-content { text-align: left; max-width: 800px; }
+.main-name { font-size: 6rem; font-weight: 800; letter-spacing: -4px; margin-bottom: 20px; color: #1a1a1a; line-height: 1; }
+.intro-text { font-size: 1.4rem; color: var(--primary); display: block; margin-bottom: 10px; }
+.description { font-size: 1.25rem; line-height: 1.8; opacity: 0.8; margin-bottom: 40px; }
+
+/* BOUTON CONTACT UNIQUE */
+.hero-action { display: flex; justify-content: flex-start; }
+.btn-main-contact {
+    display: inline-block; text-decoration: none;
+    background: var(--primary); color: white; padding: 18px 50px;
+    border-radius: 50px; font-weight: 700; font-size: 1.1rem;
+    box-shadow: 0 10px 20px rgba(92, 127, 103, 0.2); transition: 0.3s;
+}
+.btn-main-contact:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(92, 127, 103, 0.35); }
+
+/* SECTIONS & CARTES */
+.section-padding { padding: 100px 0; }
+.bg-warm { background-color: #f3f0e7; }
+.section-label { text-align: center; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 60px; color: var(--primary); font-size: 0.9rem; font-weight: 700; }
+
+.dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.soft-card { background: white; padding: 50px; border-radius: 50px; box-shadow: 0 20px 40px rgba(0,0,0,0.03); transition: 0.4s; }
+.soft-card:hover { transform: translateY(-10px); }
+
+.badge { font-weight: 700; color: var(--primary); margin-right: 15px; }
+.location-tag { color: var(--accent-city); font-weight: 700; font-size: 0.85rem; }
+
+/* LISTES À TIRETS */
+.detail-list { list-style: none; margin: 20px 0; }
+.detail-list li { position: relative; padding-left: 20px; margin-bottom: 10px; }
+.detail-list li::before { content: "—"; color: var(--primary); position: absolute; left: 0; font-weight: bold; }
+.mention-pill { display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 8px 20px; border-radius: 50px; font-weight: 700; margin-top: 15px; }
+
+/* PROJETS MODIFIÉS POUR ACCUEILLIR 5 PROJETS */
+.project-grid-square { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+}
+.project-square { 
+    background: white; 
+    min-height: 320px; /* Plus flexible que aspect-ratio pour le texte long */
+    border-radius: 50px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 40px; 
+    text-align: center; 
+    transition: 0.3s; 
+}
+.project-square:hover { transform: scale(1.03); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+/* TAILLE DES LOGOS DANS LES CARTES PROJETS */
+.square-logo { 
+    width: 120px;          /* Largeur augmentée (était à 50px) */
+    height: 120px;         /* Hauteur augmentée */
+    object-fit: contain;   /* Pour que l'image ne soit pas déformée */
+    margin-bottom: 25px;   /* Plus d'espace sous le logo */
+}
+.project-square h4 { margin-bottom: 15px; color: var(--text); }
+.project-square p { font-size: 0.9rem; line-height: 1.6; opacity: 0.8; }
+
+/* OUTILS */
+.tools-organizer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.tool-column h4 { margin-bottom: 20px; color: var(--primary); border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+.tool-bullet-list { list-style: none; }
+.tool-bullet-list li { position: relative; padding-left: 15px; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+.tool-bullet-list li::before { content: "-"; color: var(--primary); position: absolute; left: 0; font-weight: bold; }
+
+/* EHPAD CARD */
+.pro-card { background: white; padding: 60px; border-radius: 60px; box-shadow: 0 20px 40px rgba(0,0,0,0.02); }
+.pro-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+.pro-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+/* FOOTER */
+.footer { padding: 100px 0; text-align: center; background: #1a1a1a; color: white; border-radius: 60px 60px 0 0; }
+.contact-links { display: flex; justify-content: center; gap: 40px; margin-top: 40px; }
+.contact-links a { color: var(--beige); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .dual-grid, .project-grid-square, .tools-organizer, .pro-body { grid-template-columns: 1fr; }
+    .main-name { font-size: 3.5rem; letter-spacing: -2px; }
+    .hero-content { text-align: center; }
+    .hero-action { justify-content: center; }
+}
